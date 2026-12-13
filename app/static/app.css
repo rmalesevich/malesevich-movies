@@ -480,10 +480,10 @@ details.expand summary:hover { color: var(--text); }
 }
 
 /* --- physical media corner --------------------------------------------- */
-.corner-panel { margin-bottom: 18px; padding: 20px 24px; }
+.corner-panel { margin-bottom: 28px; padding: 20px 24px; }
 .corner-head {
   display: flex; justify-content: space-between; align-items: center;
   gap: 12px; margin-bottom: 12px;
 }
 .corner-head h3 { margin: 0; color: var(--accent); }
-.corner-empty { margin-bottom: 18px; }
+.corner-empty { margin-bottom: 28px; }

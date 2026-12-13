@@ -19,6 +19,11 @@ templates = Jinja2Templates(directory=str(TEMPLATE_DIR))
 templates.env.globals["app_name"] = settings.app_name
 templates.env.globals["poster_url"] = poster_url
 templates.env.globals["render_markdown"] = render_markdown
+# Cache-buster for the stylesheet: changes whenever app.css does, so a deploy
+# is never hidden behind a browser's cached copy.
+templates.env.globals["asset_version"] = int(
+    (Path(__file__).parent / "static" / "app.css").stat().st_mtime
+)
 
 FLASH_KEY = "_flashes"
 
