@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Physical Media Corner &middot; Round {{ round.number }} &middot; {{ app_name }}{% endblock %}
+{% block content %}
+
+<h2>Round {{ round.number }} &middot; Physical Media Corner</h2>
+<p class="sub">
+  The editions watched this round, and what they were like on disc.
+</p>
+
+<form method="post" action="/rounds/{{ round.number }}/physical-media-corner">
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="field">
+    <label for="body">
+      Physical Media Corner
+      <span class="muted">&mdash; Markdown: <code>#</code> headings,
+        <code>**bold**</code>, <code>-</code> lists, <code>&gt;</code> quotes,
+        tables and links all work.</span>
+    </label>
+    <textarea id="body" name="body" class="note-editor" rows="22"
+              placeholder="Which edition did you watch? Transfer, audio, extras, packaging…"
+              autofocus>{{ round.physical_media_corner or '' }}</textarea>
+  </div>
+  <div class="actions">
+    <button type="submit">{{ 'Save' if round.physical_media_corner else 'Add Physical Media Corner' }}</button>
+    <a class="btn secondary" href="{{ next }}">Cancel</a>
+  </div>
+</form>
+
+{% if round.physical_media_corner %}
+  <p class="sub" style="margin-top:8px">Saving an empty box removes it.</p>
+{% endif %}
+
+{% endblock %}

@@ -478,3 +478,12 @@ details.expand summary:hover { color: var(--text); }
   font-size: 12px; padding: 0 3px; border-radius: 3px;
   background: var(--bg-elev-2);
 }
+
+/* --- physical media corner --------------------------------------------- */
+.corner-panel { margin-bottom: 18px; padding: 20px 24px; }
+.corner-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin-bottom: 12px;
+}
+.corner-head h3 { margin: 0; color: var(--accent); }
+.corner-empty { margin-bottom: 18px; }

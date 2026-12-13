@@ -1,0 +1,21 @@
+{# The Physical Media Corner for one round, shown between the round's summary
+   and its films. `back` is the page to return to after editing, so editing
+   from the current round lands on the current round again. #}
+{% macro physical_media_corner(round, back) -%}
+{% set edit_url = '/rounds/%d/physical-media-corner/edit?next=%s'|format(round.number, back|urlencode) %}
+{% if round.physical_media_corner %}
+  <section class="panel corner-panel">
+    <div class="corner-head">
+      <h3>Physical Media Corner</h3>
+      <a class="btn secondary small" href="{{ edit_url }}">Edit</a>
+    </div>
+    <div class="prose">{{ render_markdown(round.physical_media_corner) }}</div>
+  </section>
+{% else %}
+  <div class="corner-empty">
+    <a class="note-link no-note" href="{{ edit_url }}">
+      <span class="note-mark" aria-hidden="true">＋</span> Add Physical Media Corner
+    </a>
+  </div>
+{% endif %}
+{%- endmacro %}

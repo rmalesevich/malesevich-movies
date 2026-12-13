@@ -222,6 +222,7 @@ The normal rhythm, matching how the project actually works:
 | `/physical-media` | The disc shelf: every distinct film ever discussed as a poster grid, faded when it is not owned and badged with the formats when it is. |
 | `/movies/{id}/notes` | The write-up on one film, rendered from Markdown, under the film's details. Redirects to the form when nothing has been written yet. |
 | `/movies/{id}/notes/edit` | The Markdown editor for one film's notes. |
+| `/rounds/{n}/physical-media-corner/edit` | The Markdown editor for a round's Physical Media Corner. |
 | `/admin/participants` | Add, edit and remove participants and their round windows. |
 | `/admin/rounds` | Create, close, edit and delete rounds; manual sync; sync log. |
 
@@ -257,6 +258,22 @@ a fact about the film, so a film picked in two different rounds shows the same
 write-up in both. They live in their own table rather than as a column on
 `movies` because every `movies` column is TMDB-derived and gets overwritten by
 a metadata refresh; handwritten prose must not be.
+
+---
+
+## Physical Media Corner
+
+Each round can carry one Markdown write-up on the physical editions watched
+that round (which release, the transfer, audio, extras), as another thread for
+the discussion. It sits between the stats and the films on `/` and between the
+round notes and the films on `/rounds/{n}`: rendered with an **Edit** button
+when it exists, an **Add Physical Media Corner** link when it does not.
+
+It uses the same Markdown renderer and rules as film notes (raw HTML escaped,
+source stored as typed, an empty save clears it), and the editor returns to
+whichever page you opened it from. It is a nullable `physical_media_corner`
+column on `rounds`: unlike films, rounds are never refreshed from an outside
+source, so the prose needs no table of its own.
 
 ---
 
@@ -654,6 +671,7 @@ app/
     api.py           /api/tmdb/search  (autocomplete)
     physical.py      /physical-media   (the disc shelf)
     notes.py         /movies/{id}/notes (per-film Markdown write-ups)
+    corner.py        /rounds/{n}/physical-media-corner (per-round write-up)
   services/
     tmdb.py          TMDB client + metadata persistence
     trakt.py         Trakt client
