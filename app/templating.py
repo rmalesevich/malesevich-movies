@@ -9,6 +9,7 @@ from fastapi.templating import Jinja2Templates
 
 from app.config import settings
 from app.db import SessionLocal
+from app.services.notes import render_markdown
 from app.services.rounds import tagline as build_tagline
 from app.services.tmdb import poster_url
 
@@ -17,6 +18,7 @@ TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
 templates = Jinja2Templates(directory=str(TEMPLATE_DIR))
 templates.env.globals["app_name"] = settings.app_name
 templates.env.globals["poster_url"] = poster_url
+templates.env.globals["render_markdown"] = render_markdown
 
 FLASH_KEY = "_flashes"
 

@@ -117,6 +117,10 @@ class Round(Base):
     # The date of the discussion, which also closes the round.
     discussed_on: Mapped[date | None] = mapped_column(Date)
     notes: Mapped[str | None] = mapped_column(Text)
+    # Physical Media Corner: Markdown write-up of the disc editions watched
+    # this round, rendered at display time. A plain column is safe here (unlike
+    # film notes) because nothing ever refreshes a round from an outside source.
+    physical_media_corner: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     picks: Mapped[list[Pick]] = relationship(

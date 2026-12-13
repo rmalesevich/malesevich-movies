@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/movie_row.html" import movie_row %}
+{% from "partials/physical_media_corner.html" import physical_media_corner %}
 {% block title %}Current Round &middot; {{ app_name }}{% endblock %}
 {% block content %}
 
@@ -36,6 +37,8 @@
       <div class="label">Last Trakt sync</div>
     </div>
   </div>
+
+  {{ physical_media_corner(round, '/') }}
 
   {% if entries %}
     <div class="table-wrap">

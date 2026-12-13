@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/movie_row.html" import movie_row %}
+{% from "partials/physical_media_corner.html" import physical_media_corner %}
 {% block title %}Round {{ round.number }} &middot; {{ app_name }}{% endblock %}
 {% block content %}
 <h2>Round {{ round.number }}</h2>
@@ -11,6 +12,8 @@
 </p>
 
 {% if round.notes %}<div class="panel" style="margin-bottom:18px">{{ round.notes }}</div>{% endif %}
+
+{{ physical_media_corner(round, '/rounds/%d'|format(round.number)) }}
 
 {% if entries %}
 <div class="table-wrap">
