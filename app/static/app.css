@@ -483,7 +483,12 @@ details.expand summary:hover { color: var(--text); }
 .corner-panel { margin-bottom: 28px; padding: 20px 24px; }
 .corner-head {
   display: flex; justify-content: space-between; align-items: center;
-  gap: 12px; margin-bottom: 12px;
+  gap: 12px; cursor: pointer; list-style: none;
 }
+.corner-head::-webkit-details-marker { display: none; }
+.corner-panel[open] > .corner-head { margin-bottom: 12px; }
 .corner-head h3 { margin: 0; color: var(--accent); }
+.corner-actions { display: flex; gap: 8px; }
+.corner-toggle::after { content: "Expand ▾"; }
+.corner-panel[open] .corner-toggle::after { content: "Collapse ▴"; }
 .corner-empty { margin-bottom: 28px; }

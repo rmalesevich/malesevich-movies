@@ -4,13 +4,18 @@
 {% macro physical_media_corner(round, back) -%}
 {% set edit_url = '/rounds/%d/physical-media-corner/edit?next=%s'|format(round.number, back|urlencode) %}
 {% if round.physical_media_corner %}
-  <section class="panel corner-panel">
-    <div class="corner-head">
+  {# Collapsed by default: the write-up can run long, so it stays out of the
+     way until someone opens it. <details> keeps the toggle working without JS. #}
+  <details class="panel corner-panel">
+    <summary class="corner-head">
       <h3>Physical Media Corner</h3>
-      <a class="btn secondary small" href="{{ edit_url }}">Edit</a>
-    </div>
+      <span class="corner-actions">
+        <span class="btn secondary small corner-toggle" aria-hidden="true"></span>
+        <a class="btn secondary small" href="{{ edit_url }}">Edit</a>
+      </span>
+    </summary>
     <div class="prose">{{ render_markdown(round.physical_media_corner) }}</div>
-  </section>
+  </details>
 {% else %}
   <div class="corner-empty">
     <a class="note-link no-note" href="{{ edit_url }}">
