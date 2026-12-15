@@ -49,6 +49,14 @@ def test_saved_corner_renders_markdown_with_an_edit_button(client, db, world):
     assert ">Edit</a>" in body
 
 
+def test_corner_is_collapsed_until_expanded(client, db, world):
+    world["r2"].physical_media_corner = "Criterion **4K**."
+    db.commit()
+    body = client.get("/").text
+    assert '<details class="panel corner-panel">' in body
+    assert "corner-toggle" in body
+
+
 def test_raw_html_is_escaped(client, db, world):
     world["r2"].physical_media_corner = "<script>alert(1)</script>"
     db.commit()
